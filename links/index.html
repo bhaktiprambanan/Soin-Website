@@ -1,0 +1,209 @@
+---
+# Halaman link tree SOIN (soin.web.id/links). Isinya diambil dari _data/soin.yml bagian "links".
+---
+{%- assign d = site.data.soin -%}
+{%- assign l = d.links -%}
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#fbf8f3">
+  <title>{{ d.brand.name }} — Links</title>
+  <meta name="description" content="{{ l.bio | escape }}">
+  <meta property="og:title" content="{{ d.brand.name }} — {{ d.brand.tagline | escape }}">
+  <meta property="og:description" content="{{ l.bio | escape }}">
+  <meta property="og:image" content="https://soin.web.id{{ d.brand.logo }}">
+  <link rel="icon" href="{{ d.brand.logo | escape }}">
+  <link rel="apple-touch-icon" href="{{ d.brand.logo | escape }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --burgundy:#722f43; --burgundy-deep:#5a2335; --teal:#176b68; --mahogany:#6b3f35;
+      --beige:#f7e7d6; --ivory:#fbf8f3; --gold:#c5a477; --gold-soft:#e2cfae;
+      --ink:#3f302c; --muted:#8a7a72;
+      --serif:'Playfair Display', Georgia, serif; --sans:'DM Sans', Arial, sans-serif;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{min-height:100%}
+    body{
+      font-family:var(--sans);color:var(--ink);min-height:100vh;
+      display:flex;justify-content:center;
+      padding:max(28px,env(safe-area-inset-top)) 18px max(32px,env(safe-area-inset-bottom));
+      -webkit-font-smoothing:antialiased;
+    }
+    /* Warm ambient backdrop in the SOIN palette */
+    html{
+      background-color:#f6ece2;
+      background:
+        radial-gradient(60% 45% at 12% 6%, rgba(114,47,67,.16), transparent 70%),
+        radial-gradient(55% 40% at 95% 30%, rgba(23,107,104,.13), transparent 70%),
+        radial-gradient(70% 50% at 50% 105%, rgba(197,164,119,.28), transparent 70%),
+        linear-gradient(180deg,#fbf8f3 0%,#f6ece2 100%);
+      background-attachment:fixed;
+    }
+    body::after{
+      content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.35;
+      background-image:radial-gradient(rgba(107,63,53,.10) .6px, transparent .7px);
+      background-size:4px 4px;
+    }
+    .card{
+      width:100%;max-width:440px;position:relative;text-align:center;
+      padding:38px 24px 30px;border-radius:28px;
+      background:linear-gradient(160deg,rgba(255,253,250,.86),rgba(251,248,243,.66));
+      border:1px solid rgba(255,255,255,.9);
+      box-shadow:0 30px 70px rgba(67,43,36,.13), inset 0 1px 0 #fff;
+      -webkit-backdrop-filter:blur(20px) saturate(140%);backdrop-filter:blur(20px) saturate(140%);
+      animation:rise .9s cubic-bezier(.2,.7,.2,1) both;
+    }
+    /* Fine gold inner frame */
+    .card::before{
+      content:"";position:absolute;inset:9px;border-radius:21px;pointer-events:none;
+      border:1px solid rgba(197,164,119,.42);
+    }
+    .topline{
+      position:absolute;top:0;left:50%;transform:translateX(-50%);width:42%;height:3px;border-radius:0 0 3px 3px;
+      background:linear-gradient(90deg,var(--burgundy) 0 36%,var(--teal) 36% 66%,var(--gold) 66% 82%,var(--mahogany) 82%);
+    }
+    .emblem{
+      width:164px;height:164px;margin:6px auto 0;border-radius:50%;position:relative;
+      background:#fbf8f3;padding:6px;
+      box-shadow:0 14px 34px rgba(114,47,67,.16);
+    }
+    .emblem::before{
+      content:"";position:absolute;inset:-5px;border-radius:50%;
+      background:conic-gradient(from 210deg,var(--gold),var(--gold-soft),var(--burgundy),var(--teal),var(--gold));
+      z-index:-1;
+    }
+    .emblem img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
+    .kicker{margin-top:22px;font-size:9.5px;letter-spacing:.32em;text-transform:uppercase;color:var(--teal);font-weight:600}
+    h1{font:400 40px/1.05 var(--serif);letter-spacing:.14em;color:var(--burgundy);margin:10px 0 0;padding-left:.14em}
+    .tagline{font:italic 17px/1.4 var(--serif);color:var(--mahogany);margin-top:22px}
+    .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+    .bio{font-size:13px;line-height:1.65;color:var(--muted);max-width:310px;margin:12px auto 0}
+    .divider{display:flex;align-items:center;gap:12px;margin:24px auto 22px;max-width:260px}
+    .divider span{flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
+    .divider span:last-child{background:linear-gradient(90deg,var(--gold),transparent)}
+    .divider svg{width:30px;height:22px;flex:none}
+    .links{display:grid;gap:12px}
+    .link{
+      position:relative;display:flex;align-items:center;gap:14px;text-align:left;
+      padding:13px 16px 13px 13px;border-radius:18px;text-decoration:none;color:var(--ink);
+      background:linear-gradient(145deg,rgba(255,255,255,.9),rgba(255,253,250,.7));
+      border:1px solid rgba(197,164,119,.38);
+      box-shadow:0 8px 22px rgba(73,51,42,.07), inset 0 1px 0 #fff;
+      transition:transform .3s cubic-bezier(.2,.7,.2,1),box-shadow .3s,border-color .3s;
+      animation:rise .8s cubic-bezier(.2,.7,.2,1) both;
+      -webkit-tap-highlight-color:transparent;
+    }
+    .link:nth-child(1){animation-delay:.15s}.link:nth-child(2){animation-delay:.23s}
+    .link:nth-child(3){animation-delay:.31s}.link:nth-child(4){animation-delay:.39s}
+    .link:nth-child(n+5){animation-delay:.47s}
+    .link:hover{transform:translateY(-3px);border-color:var(--gold);box-shadow:0 16px 34px rgba(73,51,42,.13), inset 0 1px 0 #fff}
+    .link:active{transform:translateY(-1px) scale(.99)}
+    .link:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+    .icon{
+      width:46px;height:46px;border-radius:14px;flex:none;display:grid;place-items:center;color:#fff;
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.25);
+    }
+    .icon svg{width:21px;height:21px;fill:currentColor}
+    .i-wa{background:linear-gradient(140deg,#1e807c,var(--teal))}
+    .i-ig{background:linear-gradient(140deg,#8a3a52,var(--burgundy))}
+    .i-tt{background:linear-gradient(140deg,#4a3a36,#2f2523)}
+    .i-web{background:linear-gradient(140deg,#d3b78e,#b08f62)}
+    .i-extra{background:linear-gradient(140deg,#7d4c40,var(--mahogany))}
+    .text{flex:1;min-width:0}
+    .label{display:block;font:500 17px/1.25 var(--serif);color:var(--burgundy)}
+    .sub{display:block;font-size:11.5px;color:var(--muted);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .arrow{width:18px;height:18px;flex:none;color:var(--gold);transition:transform .3s}
+    .link:hover .arrow{transform:translateX(3px)}
+    /* Featured: WhatsApp consultation */
+    .link.featured{
+      background:linear-gradient(140deg,#843a50 0%,var(--burgundy) 45%,var(--burgundy-deep) 100%);
+      border-color:rgba(226,207,174,.65);color:var(--beige);
+      box-shadow:0 16px 36px rgba(114,47,67,.28), inset 0 1px 0 rgba(255,255,255,.22);
+    }
+    .link.featured .label{color:#fff}
+    .link.featured .sub{color:#ecd6cd}
+    .link.featured .icon{background:rgba(255,255,255,.14);border:1px solid rgba(226,207,174,.5)}
+    .link.featured .arrow{color:var(--gold-soft)}
+    .link.featured::after{
+      content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;overflow:hidden;
+      background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.16) 48%,transparent 62%);
+      background-size:250% 100%;animation:sheen 5.5s ease-in-out 1.2s infinite;
+    }
+    .badge{
+      display:inline-block;margin-left:6px;padding:2px 7px;border-radius:20px;vertical-align:3px;
+      font:600 8px/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;
+      color:var(--burgundy);background:var(--gold-soft);
+    }
+    .closing{margin-top:28px;font:italic 15px var(--serif);color:var(--mahogany)}
+    .foot{margin-top:6px;font-size:9.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
+    @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+    @keyframes sheen{0%,70%{background-position:130% 0}100%{background-position:-30% 0}}
+    @media(min-width:600px){body{align-items:center;padding-top:48px;padding-bottom:48px}}
+    @media(max-width:360px){.emblem{width:140px;height:140px}.label{font-size:15.5px}.card{padding:34px 16px 26px}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="topline"></div>
+    <div class="emblem"><img src="{{ d.brand.logo | escape }}" alt="{{ d.brand.logo_alt | escape }}"></div>
+    <h1 class="sr">{{ d.brand.name }} — {{ d.brand.tagline }}</h1>
+    <p class="tagline">{{ l.tagline }}</p>
+    <p class="bio">{{ l.bio }}</p>
+
+    <div class="divider" aria-hidden="true">
+      <span></span>
+      <svg viewBox="0 0 30 22" fill="none" stroke="#c5a477" stroke-width="1.1" stroke-linejoin="round">
+        <path d="M15 20c-2.6-3-2.6-9.5 0-14 2.6 4.5 2.6 11 0 14Z"/>
+        <path d="M15 20c-4.6-.6-7.9-5.6-7.4-10.6 3.7 1.6 6.6 6 7.4 10.6Z"/>
+        <path d="M15 20c4.6-.6 7.9-5.6 7.4-10.6-3.7 1.6-6.6 6-7.4 10.6Z"/>
+        <path d="M15 20c-5.2.8-10.6-1.7-12.6-6 4.6-.6 9.6 1.9 12.6 6Z"/>
+        <path d="M15 20c5.2.8 10.6-1.7 12.6-6-4.6-.6-9.6 1.9-12.6 6Z"/>
+      </svg>
+      <span></span>
+    </div>
+
+    <nav class="links" aria-label="Tautan SOIN">
+      <a class="link featured" href="https://wa.me/{{ d.whatsapp.number }}?text={{ l.whatsapp_message | url_encode | replace: "+", "%20" }}" target="_blank" rel="noopener">
+        <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2a9.7 9.7 0 0 0-8.3 14.8L2.3 21.8l4.9-1.3A9.7 9.7 0 1 0 12 2.2Zm0 17.7c-1.5 0-3-.4-4.2-1.2l-.3-.2-2.9.8.8-2.8-.2-.3A8 8 0 1 1 12 19.9Zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.6 1.1 2.8c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1l-.5-.2Z"/></svg></span>
+        <span class="text"><span class="label">{{ l.whatsapp_label }}{% if l.whatsapp_badge != blank %}<span class="badge">{{ l.whatsapp_badge }}</span>{% endif %}</span><span class="sub">{{ l.whatsapp_sub }}</span></span>
+        <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+
+      <a class="link" href="https://www.instagram.com/{{ d.social.instagram }}/" target="_blank" rel="noopener noreferrer">
+        <span class="icon i-ig"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.8 2h8.4A5.8 5.8 0 0 1 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8A5.8 5.8 0 0 1 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2Zm0 2A3.8 3.8 0 0 0 4 7.8v8.4A3.8 3.8 0 0 0 7.8 20h8.4a3.8 3.8 0 0 0 3.8-3.8V7.8A3.8 3.8 0 0 0 16.2 4H7.8Zm4.2 3a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm5.2-3.2a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4Z"/></svg></span>
+        <span class="text"><span class="label">{{ l.instagram_label }}</span><span class="sub">@{{ d.social.instagram }}</span></span>
+        <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+
+      <a class="link" href="https://www.tiktok.com/@{{ d.social.tiktok }}" target="_blank" rel="noopener noreferrer">
+        <span class="icon i-tt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.6 7.1a6.7 6.7 0 0 1-4.2-1.5v8.1a6.2 6.2 0 1 1-6.2-6.2c.4 0 .8 0 1.2.1v3.4a2.9 2.9 0 1 0 1.8 2.7V2h3.4c.2 2.2 1.8 3.9 4 4.2v.9Z"/></svg></span>
+        <span class="text"><span class="label">{{ l.tiktok_label }}</span><span class="sub">@{{ d.social.tiktok }}</span></span>
+        <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+
+      <a class="link" href="/">
+        <span class="icon i-web"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.9 6h-3a15.6 15.6 0 0 0-1.4-3.9A8 8 0 0 1 18.9 8ZM12 4c.8 1.2 1.5 2.5 1.9 4h-3.8c.4-1.5 1.1-2.8 1.9-4ZM4.3 14a8.2 8.2 0 0 1 0-4h3.4a16.5 16.5 0 0 0 0 4H4.3Zm.8 2h3c.3 1.4.8 2.7 1.4 3.9A8 8 0 0 1 5.1 16Zm3-8h-3a8 8 0 0 1 4.4-3.9C8.9 5.3 8.4 6.6 8.1 8ZM12 20c-.8-1.2-1.5-2.5-1.9-4h3.8c-.4 1.5-1.1 2.8-1.9 4Zm2.3-6H9.7a14.7 14.7 0 0 1 0-4h4.6a14.7 14.7 0 0 1 0 4Zm.2 5.9c.6-1.2 1.1-2.5 1.4-3.9h3a8 8 0 0 1-4.4 3.9Zm1.8-5.9a16.5 16.5 0 0 0 0-4h3.4a8.2 8.2 0 0 1 0 4h-3.4Z"/></svg></span>
+        <span class="text"><span class="label">{{ l.website_label }}</span><span class="sub">{{ l.website_sub }}</span></span>
+        <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+{%- for x in l.extra %}
+      <a class="link" href="{{ x.url | escape }}" target="_blank" rel="noopener noreferrer">
+        <span class="icon i-extra"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.6 13.4a1 1 0 0 1 0-1.4l3.5-3.5a3 3 0 1 1 4.2 4.2l-2 2a1 1 0 1 1-1.4-1.4l2-2a1 1 0 1 0-1.4-1.4l-3.5 3.5a1 1 0 0 1-1.4 0Zm2.8-2.8a1 1 0 0 1 0 1.4l-3.5 3.5a3 3 0 1 1-4.2-4.2l2-2a1 1 0 1 1 1.4 1.4l-2 2a1 1 0 1 0 1.4 1.4l3.5-3.5a1 1 0 0 1 1.4 0Z"/></svg></span>
+        <span class="text"><span class="label">{{ x.label }}</span><span class="sub">{{ x.sub }}</span></span>
+        <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+{%- endfor %}
+    </nav>
+
+    <p class="closing">{{ d.footer.motto }}</p>
+    <p class="foot">© <span id="y">2026</span> {{ d.brand.name }}</p>
+  </main>
+  <script>document.getElementById('y').textContent=new Date().getFullYear();</script>
+</body>
+</html>

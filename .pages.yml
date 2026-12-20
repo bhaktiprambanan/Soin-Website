@@ -151,3 +151,27 @@ content:
         type: object
         fields:
           - { name: motto, label: Motto di footer, type: string }
+
+      - name: links
+        label: Link Tree (soin.web.id/links)
+        type: object
+        fields:
+          - { name: tagline, label: Kalimat di bawah nama SOIN (huruf miring), type: string }
+          - { name: bio, label: Deskripsi singkat, type: text }
+          - { name: whatsapp_label, label: Tulisan tombol WhatsApp, type: string }
+          - { name: whatsapp_badge, label: Label kecil di tombol WhatsApp (boleh kosong), type: string, description: "Contoh: Baru. Kosongkan kalau tidak perlu." }
+          - { name: whatsapp_sub, label: Keterangan di bawah tombol WhatsApp, type: string }
+          - { name: whatsapp_message, label: Pesan otomatis saat klik WhatsApp, type: string }
+          - { name: instagram_label, label: Tulisan tombol Instagram, type: string }
+          - { name: tiktok_label, label: Tulisan tombol TikTok, type: string }
+          - { name: website_label, label: Tulisan tombol Website, type: string }
+          - { name: website_sub, label: Keterangan di bawah tombol Website, type: string }
+          - name: extra
+            label: Tombol tambahan (opsional)
+            type: object
+            list: true
+            collapsible: { collapsed: true, summary: "{fields.label}" }
+            fields:
+              - { name: label, label: Tulisan tombol, type: string }
+              - { name: sub, label: Keterangan kecil, type: string }
+              - { name: url, label: "Link tujuan (diawali https://)", type: string }
