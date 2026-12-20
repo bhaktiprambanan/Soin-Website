@@ -123,7 +123,7 @@ contact:
     personal care? Hubungi SOIN untuk memulai percakapan.
   button: Kontak Ke WhatsApp-Ku
   card_eyebrow: Your personal care consultant
-  consultant_name: Intan Febrina Sofiashri
+  consultant_name: Intan Febrina
   rows:
     - label: Position
       value: Personal Care Consultant
@@ -137,13 +137,13 @@ footer:
   motto: Care is the new luxury.
 links:
   tagline: Your Beauty. Your Health. Your Style.
-  bio: Personal care consultant untuk beauty, wellness, dan modest fashion yang terasa kamu banget.
+  bio: >-
+    Personal care consultant untuk beauty, wellness, dan modest fashion yang
+    terasa kamu banget.
   whatsapp_label: Konsultasi via WhatsApp
-  whatsapp_badge: ""
   whatsapp_sub: Chat langsung dengan Ka Intan
   whatsapp_message: Halo SOIN, Ka Intan Aku ingin konsultasi donk😊🙏🏻
   instagram_label: Instagram
   tiktok_label: TikTok
   website_label: Website SOIN
   website_sub: soin.web.id
-  extra: []
