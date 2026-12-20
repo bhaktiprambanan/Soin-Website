@@ -1,0 +1,9 @@
+{
+  "name": "SOIN — The Art of Personal Care",
+  "short_name": "SOIN",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#fbf8f3",
+  "theme_color": "#722f43",
+  "description": "SOIN personal care: Beauty, Wellness, Modest Fashion, and Lifestyle."
+}
