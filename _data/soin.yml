@@ -77,22 +77,20 @@ services:
 experience:
   eyebrow: The SOIN experience
   title: Personal, from the first conversation.
-  text: Kami memulai dari mendengarkan, bukan sekadar menawarkan produk.
+  text: Aku mulai dari mendengarkan, bukan sekadar menawarkan produk.
   steps:
     - number: "01"
       title: Discover
-      text: >-
-        Ceritakan kebutuhan, preferensi, rutinitas, dan anggaran yang Anda
-        miliki.
+      text: Ceritakan kebutuhan, preferensi, rutinitas, dan anggaran yang kamu mau.
     - number: "02"
       title: Curate
       text: >-
-        Kami bantu menyusun pilihan layanan atau produk yang relevan dan
+        Aku bantu menyusun pilihan layanan atau produk yang relevan dan
         transparan.
     - number: "03"
       title: Care
       text: >-
-        Pilih langkah yang terasa tepat. Kami siap membantu tindak lanjut sesuai
+        Pilih langkah yang terasa tepat. Aku siap membantu tindak lanjut sesuai
         kebutuhan.
 palette:
   image: /assets/Kolase Mewah Soin_ Seni Perawatan Pribadi.png
@@ -103,7 +101,8 @@ palette:
   text: >-
     Nuansa Burgundy yang anggun, Teal yang menenangkan, Mahogany yang hangat,
     Beige yang lembut, dan sentuhan Gold yang refined membentuk dunia visual
-    SOIN.
+    SOIN. Hal ini aku terus update sesuai dengan perkembangan zaman dan trend
+    yang populer
   colors:
     - name: Burgundy
       hex: "#722f43"
