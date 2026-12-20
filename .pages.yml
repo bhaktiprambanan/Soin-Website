@@ -1,0 +1,153 @@
+# Konfigurasi admin Pages CMS untuk website SOIN.
+# Login di https://app.pagescms.org dengan akun GitHub, lalu pilih repo Soin-Website.
+
+media:
+  input: assets
+  output: /assets
+  extensions: [webp, jpg, jpeg, png, gif, svg]
+
+content:
+  - name: website
+    label: Isi Website SOIN
+    type: file
+    path: _data/soin.yml
+    fields:
+      - name: seo
+        label: Google & tab browser
+        type: object
+        fields:
+          - { name: title, label: Judul di tab browser & Google, type: string }
+          - { name: description, label: Deskripsi singkat di hasil Google, type: text }
+
+      - name: brand
+        label: Brand & logo
+        type: object
+        fields:
+          - { name: name, label: Nama brand, type: string }
+          - { name: tagline, label: Tagline (di bawah logo & footer), type: string }
+          - { name: logo, label: Logo, type: image, description: "Sebaiknya gambar persegi, latar putih atau transparan." }
+          - { name: logo_alt, label: Keterangan logo (untuk Google & tunanetra), type: string }
+          - { name: header_button, label: Tulisan tombol di kanan atas, type: string }
+
+      - name: whatsapp
+        label: WhatsApp
+        type: object
+        fields:
+          - { name: number, label: "Nomor WhatsApp (format 62..., tanpa + dan spasi)", type: string, description: "Contoh: 6281231330302" }
+          - { name: display, label: Nomor yang ditampilkan di website, type: string, description: "Contoh: 0812 3133 0302" }
+          - { name: message_general, label: Pesan otomatis tombol Konsultasi & WhatsApp, type: string }
+          - { name: message_hero, label: Pesan otomatis tombol Mulai konsultasi, type: string }
+          - { name: message_contact, label: Pesan otomatis tombol di bagian Kontak, type: string }
+
+      - name: social
+        label: Media sosial
+        type: object
+        fields:
+          - { name: instagram, label: Username Instagram (tanpa @), type: string }
+          - { name: tiktok, label: Username TikTok (tanpa @), type: string }
+
+      - name: hero
+        label: Bagian atas (Hero)
+        type: object
+        fields:
+          - { name: eyebrow, label: Teks kecil di atas judul, type: string }
+          - { name: title_1, label: Judul baris 1, type: string }
+          - { name: title_2, label: Judul baris 2 (huruf miring), type: string }
+          - { name: text, label: Paragraf, type: text }
+          - { name: button, label: Tulisan tombol utama, type: string }
+          - { name: link_text, label: Tulisan link di samping tombol, type: string }
+          - { name: note, label: Catatan kecil di bawah tombol, type: string }
+          - { name: image_desktop, label: Gambar hero untuk laptop, type: image, description: "Ukuran ideal 1920 x 900 piksel (melebar)." }
+          - { name: image_mobile, label: Gambar hero untuk HP, type: image, description: "Ukuran ideal 900 x 600 piksel." }
+          - { name: image_alt, label: Keterangan gambar hero, type: string }
+
+      - { name: ticker, label: Pita teks warna burgundy, type: string }
+
+      - name: about
+        label: Tentang SOIN
+        type: object
+        fields:
+          - { name: eyebrow, label: Teks kecil di atas judul, type: string }
+          - { name: title_1, label: Judul baris 1, type: string }
+          - { name: title_2, label: Judul baris 2, type: string }
+          - { name: paragraphs, label: Paragraf, type: text, list: true, description: "Untuk huruf miring, tulis <em>kata</em>." }
+          - { name: link_text, label: Tulisan link, type: string }
+
+      - name: services
+        label: Layanan
+        type: object
+        fields:
+          - { name: eyebrow, label: Teks kecil di atas judul, type: string }
+          - { name: title, label: Judul, type: string }
+          - { name: text, label: Paragraf, type: text }
+          - name: items
+            label: Daftar layanan
+            type: object
+            list: true
+            collapsible: { collapsed: true, summary: "{fields.title}" }
+            fields:
+              - { name: label, label: "Label kecil (mis. 01 / BEAUTY)", type: string }
+              - { name: title, label: Nama layanan, type: string }
+              - { name: text, label: Deskripsi, type: text }
+
+      - name: experience
+        label: Cara Kami (langkah)
+        type: object
+        fields:
+          - { name: eyebrow, label: Teks kecil di atas judul, type: string }
+          - { name: title, label: Judul, type: string }
+          - { name: text, label: Paragraf, type: text }
+          - name: steps
+            label: Langkah-langkah
+            type: object
+            list: true
+            collapsible: { collapsed: true, summary: "{fields.number} {fields.title}" }
+            fields:
+              - { name: number, label: Nomor, type: string }
+              - { name: title, label: Judul langkah, type: string }
+              - { name: text, label: Deskripsi, type: text }
+
+      - name: palette
+        label: Gambar & palet warna
+        type: object
+        fields:
+          - { name: image, label: Gambar, type: image, description: "Ukuran ideal rasio 3:2, misalnya 1500 x 1000 piksel." }
+          - { name: image_alt, label: Keterangan gambar, type: string }
+          - { name: eyebrow, label: Teks kecil di atas judul, type: string }
+          - { name: title_1, label: Judul baris 1, type: string }
+          - { name: title_2, label: Judul baris 2, type: string }
+          - { name: text, label: Paragraf, type: text }
+          - name: colors
+            label: Bulatan warna
+            type: object
+            list: true
+            collapsible: { collapsed: true, summary: "{fields.name}" }
+            fields:
+              - { name: name, label: Nama warna, type: string }
+              - { name: hex, label: "Kode warna (mis. #722f43)", type: string }
+
+      - name: contact
+        label: Kontak
+        type: object
+        fields:
+          - { name: eyebrow, label: Teks kecil di atas judul, type: string }
+          - { name: title_1, label: Judul baris 1, type: string }
+          - { name: title_2, label: Judul baris 2, type: string }
+          - { name: text, label: Paragraf, type: text }
+          - { name: button, label: Tulisan tombol WhatsApp, type: string }
+          - { name: card_eyebrow, label: Teks kecil di kartu kontak, type: string }
+          - { name: consultant_name, label: Nama konsultan, type: string }
+          - name: rows
+            label: Baris info di kartu kontak
+            type: object
+            list: true
+            collapsible: { collapsed: true, summary: "{fields.label}" }
+            fields:
+              - { name: label, label: Label, type: string }
+              - { name: value, label: Isi, type: string }
+
+      - name: footer
+        label: Footer
+        type: object
+        fields:
+          - { name: motto, label: Motto di footer, type: string }

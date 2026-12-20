@@ -1,0 +1,120 @@
+# Isi website SOIN. File ini diubah lewat admin (Pages CMS).
+# Kalau mengedit manual, jaga tanda kutip dan indentasi tetap rapi.
+
+seo:
+  title: "SOIN — The Art of Personal Care"
+  description: "SOIN — The Art of Personal Care. Personal care, beauty, wellness, modest fashion, dan lifestyle yang dikurasi dengan perhatian."
+
+brand:
+  name: "SOIN"
+  tagline: "THE ART OF PERSONAL CARE"
+  logo: "/assets/soin-logo.webp"
+  logo_alt: "Logo SOIN"
+  header_button: "Konsultasi"
+
+whatsapp:
+  number: "6281231330302"
+  display: "0812 3133 0302"
+  message_general: "Halo SOIN, saya ingin konsultasi."
+  message_hero: "Halo SOIN, saya ingin memulai konsultasi."
+  message_contact: "Halo Intan, saya ingin bertanya tentang layanan SOIN."
+
+social:
+  instagram: "soin.indonesia"
+  tiktok: "soin.indonesia"
+
+hero:
+  eyebrow: "Your personal lifestyle partner"
+  title_1: "The art of"
+  title_2: "feeling well."
+  text: "Merawat diri adalah seni mengenali apa yang membuat kita merasa baik. SOIN hadir menemani perjalanan personal Anda melalui beauty, wellness, modest fashion, dan pilihan lifestyle yang dikurasi dengan perhatian."
+  button: "Mulai konsultasi"
+  link_text: "Jelajahi layanan"
+  note: "PERSONAL CARE, THOUGHTFULLY CURATED"
+  image_desktop: "/assets/hero-desktop.webp"
+  image_mobile: "/assets/hero-mobile.webp"
+  image_alt: "Inspirasi Mix and Match Outfit SOIN dengan gaya modest fashion"
+
+ticker: "Your Beauty. Your Health. Your Style."
+
+about:
+  eyebrow: "A little about SOIN"
+  title_1: "“Soin” means"
+  title_2: "care & attention."
+  paragraphs:
+    - "SOIN terinspirasi dari kata Prancis <em>soin</em>, yang bermakna perawatan dan perhatian. Kami percaya personal care bukan tentang mengikuti semua tren, melainkan menemukan pilihan yang terasa tepat untuk diri sendiri."
+    - "Dengan pendekatan yang hangat dan personal, SOIN menghubungkan konsultasi, inspirasi, dan produk pilihan dalam satu pengalaman yang lebih sederhana dan bermakna."
+  link_text: "Kenali SOIN lebih dekat"
+
+services:
+  eyebrow: "The SOIN edit"
+  title: "Care, in every detail."
+  text: "Empat ranah personal care yang saling melengkapi—dipilih berdasarkan kebutuhan, preferensi, dan gaya hidup Anda."
+  items:
+    - label: "01 / BEAUTY"
+      title: "SOIN Beauty"
+      text: "Inspirasi perawatan diri, skincare, makeup, dan beauty essentials yang dipilih dengan cermat."
+    - label: "02 / WELLNESS"
+      title: "SOIN Wellness"
+      text: "Self-care dan inspirasi kebiasaan sehat untuk membantu membangun keseharian yang lebih seimbang."
+    - label: "03 / FASHION"
+      title: "SOIN Mode"
+      text: "Inspirasi modest style, kurasi outfit, dan pilihan fashion yang selaras dengan karakter personal."
+    - label: "04 / PERSONAL"
+      title: "SOIN Personal"
+      text: "Pendampingan personal dan shopping assistance untuk membantu menyederhanakan pilihan lifestyle."
+
+experience:
+  eyebrow: "The SOIN experience"
+  title: "Personal, from the first conversation."
+  text: "Kami memulai dari mendengarkan, bukan sekadar menawarkan produk."
+  steps:
+    - number: "01"
+      title: "Discover"
+      text: "Ceritakan kebutuhan, preferensi, rutinitas, dan anggaran yang Anda miliki."
+    - number: "02"
+      title: "Curate"
+      text: "Kami bantu menyusun pilihan layanan atau produk yang relevan dan transparan."
+    - number: "03"
+      title: "Care"
+      text: "Pilih langkah yang terasa tepat. Kami siap membantu tindak lanjut sesuai kebutuhan."
+
+palette:
+  image: "/assets/soin-brand-board.webp"
+  image_alt: "Inspirasi mix and match outfit SOIN"
+  eyebrow: "Our signature palette"
+  title_1: "Care is the"
+  title_2: "new luxury."
+  text: "Nuansa Burgundy yang anggun, Teal yang menenangkan, Mahogany yang hangat, Beige yang lembut, dan sentuhan Gold yang refined membentuk dunia visual SOIN."
+  colors:
+    - name: "Burgundy"
+      hex: "#722f43"
+    - name: "Teal"
+      hex: "#176b68"
+    - name: "Mahogany"
+      hex: "#6b3f35"
+    - name: "Beige"
+      hex: "#f7e7d6"
+    - name: "Gold"
+      hex: "#c5a477"
+
+contact:
+  eyebrow: "Let's begin with care"
+  title_1: "Your next chapter"
+  title_2: "starts with you."
+  text: "Ingin berdiskusi tentang beauty, wellness, modest fashion, atau kebutuhan personal care? Hubungi SOIN untuk memulai percakapan."
+  button: "Hubungi melalui WhatsApp"
+  card_eyebrow: "Your personal care consultant"
+  consultant_name: "Intan Febrina Sofiashri"
+  rows:
+    - label: "Position"
+      value: "Personal Care Consultant"
+    - label: "WhatsApp"
+      value: "0812 3133 0302"
+    - label: "Brand"
+      value: "SOIN · The Art of Personal Care"
+    - label: "Focus"
+      value: "Beauty · Wellness · Fashion"
+
+footer:
+  motto: "Care is the new luxury."

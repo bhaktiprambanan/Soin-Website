@@ -1,0 +1,5 @@
+# Pengaturan Jekyll (GitHub Pages) untuk website SOIN.
+# Isi website ada di _data/soin.yml dan diubah lewat admin Pages CMS.
+exclude:
+  - README.md
+  - README.txt

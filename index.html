@@ -1,3 +1,7 @@
+---
+# Isi website diambil dari _data/soin.yml (diubah lewat admin Pages CMS).
+---
+{%- assign d = site.data.soin -%}
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -7,10 +11,10 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="SOIN">
-  <meta name="description" content="SOIN — The Art of Personal Care. Personal care, beauty, wellness, modest fashion, dan lifestyle yang dikurasi dengan perhatian.">
-  <title>SOIN — The Art of Personal Care</title>
+  <meta name="description" content="{{ d.seo.description | escape }}">
+  <title>{{ d.seo.title }}</title>
   <link rel="manifest" href="manifest.webmanifest">
-  <link rel="apple-touch-icon" href="assets/soin-logo.webp">
+  <link rel="apple-touch-icon" href="{{ d.brand.logo | escape }}">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
@@ -330,13 +334,13 @@
   <header>
     <div class="wrap nav">
       <a class="brand" href="#home" aria-label="SOIN home">
-        <img src="assets/soin-logo.webp" alt="Logo SOIN">
-        <span><span class="brand-name">SOIN</span><span class="brand-sub">THE ART OF PERSONAL CARE</span></span>
+        <img src="{{ d.brand.logo | escape }}" alt="{{ d.brand.logo_alt | escape }}">
+        <span><span class="brand-name">{{ d.brand.name }}</span><span class="brand-sub">{{ d.brand.tagline }}</span></span>
       </a>
       <nav id="nav">
         <a href="#about">Tentang</a><a href="#services">Layanan</a><a href="#experience">Cara Kami</a><a href="#contact">Kontak</a>
       </nav>
-      <a class="nav-cta" href="https://wa.me/6281231330302?text=Halo%20SOIN%2C%20saya%20ingin%20konsultasi." target="_blank" rel="noopener">Konsultasi</a>
+      <a class="nav-cta" href="https://wa.me/{{ d.whatsapp.number }}?text={{ d.whatsapp.message_general | url_encode | replace: "+", "%20" }}" target="_blank" rel="noopener">{{ d.brand.header_button }}</a>
       <button class="menu" id="menu" aria-label="Buka menu">☰</button>
     </div>
   </header>
@@ -345,36 +349,37 @@
     <section class="hero reveal">
       <div class="wrap hero-grid">
         <div>
-          <div class="eyebrow">Your personal lifestyle partner</div>
-          <h1>The art of<br><em>feeling well.</em></h1>
-          <p class="hero-copy">Merawat diri adalah seni mengenali apa yang membuat kita merasa baik. SOIN hadir menemani perjalanan personal Anda melalui beauty, wellness, modest fashion, dan pilihan lifestyle yang dikurasi dengan perhatian.</p>
+          <div class="eyebrow">{{ d.hero.eyebrow }}</div>
+          <h1>{{ d.hero.title_1 }}<br><em>{{ d.hero.title_2 }}</em></h1>
+          <p class="hero-copy">{{ d.hero.text }}</p>
           <div class="hero-actions">
-            <a class="btn" href="https://wa.me/6281231330302?text=Halo%20SOIN%2C%20saya%20ingin%20memulai%20konsultasi." target="_blank" rel="noopener">Mulai konsultasi</a>
-            <a class="text-link" href="#services">Jelajahi layanan</a>
+            <a class="btn" href="https://wa.me/{{ d.whatsapp.number }}?text={{ d.whatsapp.message_hero | url_encode | replace: "+", "%20" }}" target="_blank" rel="noopener">{{ d.hero.button }}</a>
+            <a class="text-link" href="#services">{{ d.hero.link_text }}</a>
           </div>
-          <div class="hero-note">PERSONAL CARE, THOUGHTFULLY CURATED</div>
+          <div class="hero-note">{{ d.hero.note }}</div>
         </div>
         <div class="hero-visual">
           <picture>
-            <source media="(max-width: 850px)" srcset="assets/hero-mobile.webp" width="900" height="600">
-            <img src="assets/hero-desktop.webp" width="1920" height="900" alt="Inspirasi Mix and Match Outfit SOIN dengan gaya modest fashion" fetchpriority="high">
+            <source media="(max-width: 850px)" srcset="{{ d.hero.image_mobile | escape }}" width="900" height="600">
+            <img src="{{ d.hero.image_desktop | escape }}" width="1920" height="900" alt="{{ d.hero.image_alt | escape }}" fetchpriority="high">
           </picture>
         </div>
       </div>
     </section>
 
-    <div class="ticker">Your Beauty. Your Health. Your Style.</div>
+    <div class="ticker">{{ d.ticker }}</div>
 
     <section class="intro reveal" id="about">
       <div class="wrap intro-grid">
         <div>
-          <div class="eyebrow">A little about SOIN</div>
-          <div class="intro-mark">“Soin” means<br>care & attention.</div>
+          <div class="eyebrow">{{ d.about.eyebrow }}</div>
+          <div class="intro-mark">{{ d.about.title_1 }}<br>{{ d.about.title_2 }}</div>
         </div>
         <div class="intro-copy">
-          <p>SOIN terinspirasi dari kata Prancis <em>soin</em>, yang bermakna perawatan dan perhatian. Kami percaya personal care bukan tentang mengikuti semua tren, melainkan menemukan pilihan yang terasa tepat untuk diri sendiri.</p>
-          <p>Dengan pendekatan yang hangat dan personal, SOIN menghubungkan konsultasi, inspirasi, dan produk pilihan dalam satu pengalaman yang lebih sederhana dan bermakna.</p>
-          <a class="text-link" href="#contact">Kenali SOIN lebih dekat</a>
+{%- for p in d.about.paragraphs %}
+          <p>{{ p }}</p>
+{%- endfor %}
+          <a class="text-link" href="#contact">{{ d.about.link_text }}</a>
         </div>
       </div>
     </section>
@@ -382,15 +387,14 @@
     <section id="services" class="reveal">
       <div class="wrap">
         <div class="section-head">
-          <div class="eyebrow">The SOIN edit</div>
-          <h2>Care, in every detail.</h2>
-          <p>Empat ranah personal care yang saling melengkapi—dipilih berdasarkan kebutuhan, preferensi, dan gaya hidup Anda.</p>
+          <div class="eyebrow">{{ d.services.eyebrow }}</div>
+          <h2>{{ d.services.title }}</h2>
+          <p>{{ d.services.text }}</p>
         </div>
         <div class="pillars">
-          <article class="pillar"><span class="num">01 / BEAUTY</span><h3>SOIN Beauty</h3><p>Inspirasi perawatan diri, skincare, makeup, dan beauty essentials yang dipilih dengan cermat.</p><span class="mini"></span></article>
-          <article class="pillar"><span class="num">02 / WELLNESS</span><h3>SOIN Wellness</h3><p>Self-care dan inspirasi kebiasaan sehat untuk membantu membangun keseharian yang lebih seimbang.</p><span class="mini"></span></article>
-          <article class="pillar"><span class="num">03 / FASHION</span><h3>SOIN Mode</h3><p>Inspirasi modest style, kurasi outfit, dan pilihan fashion yang selaras dengan karakter personal.</p><span class="mini"></span></article>
-          <article class="pillar"><span class="num">04 / PERSONAL</span><h3>SOIN Personal</h3><p>Pendampingan personal dan shopping assistance untuk membantu menyederhanakan pilihan lifestyle.</p><span class="mini"></span></article>
+{%- for s in d.services.items %}
+          <article class="pillar"><span class="num">{{ s.label }}</span><h3>{{ s.title }}</h3><p>{{ s.text }}</p><span class="mini"></span></article>
+{%- endfor %}
         </div>
       </div>
     </section>
@@ -398,31 +402,29 @@
     <section class="experience reveal" id="experience">
       <div class="wrap">
         <div class="section-head">
-          <div class="eyebrow" style="color:var(--gold)">The SOIN experience</div>
-          <h2>Personal, from the first conversation.</h2>
-          <p>Kami memulai dari mendengarkan, bukan sekadar menawarkan produk.</p>
+          <div class="eyebrow" style="color:var(--gold)">{{ d.experience.eyebrow }}</div>
+          <h2>{{ d.experience.title }}</h2>
+          <p>{{ d.experience.text }}</p>
         </div>
         <div class="steps">
-          <div class="step"><b>01</b><h3>Discover</h3><p>Ceritakan kebutuhan, preferensi, rutinitas, dan anggaran yang Anda miliki.</p></div>
-          <div class="step"><b>02</b><h3>Curate</h3><p>Kami bantu menyusun pilihan layanan atau produk yang relevan dan transparan.</p></div>
-          <div class="step"><b>03</b><h3>Care</h3><p>Pilih langkah yang terasa tepat. Kami siap membantu tindak lanjut sesuai kebutuhan.</p></div>
+{%- for s in d.experience.steps %}
+          <div class="step"><b>{{ s.number }}</b><h3>{{ s.title }}</h3><p>{{ s.text }}</p></div>
+{%- endfor %}
         </div>
       </div>
     </section>
 
     <section class="visual-board reveal">
       <div class="wrap board">
-        <img src="assets/soin-brand-board.webp" alt="Inspirasi mix and match outfit SOIN">
+        <img src="{{ d.palette.image | escape }}" alt="{{ d.palette.image_alt | escape }}">
         <div class="board-card">
-          <div class="eyebrow" style="color:var(--gold)">Our signature palette</div>
-          <h2>Care is the<br>new luxury.</h2>
-          <p>Nuansa Burgundy yang anggun, Teal yang menenangkan, Mahogany yang hangat, Beige yang lembut, dan sentuhan Gold yang refined membentuk dunia visual SOIN.</p>
+          <div class="eyebrow" style="color:var(--gold)">{{ d.palette.eyebrow }}</div>
+          <h2>{{ d.palette.title_1 }}<br>{{ d.palette.title_2 }}</h2>
+          <p>{{ d.palette.text }}</p>
           <div class="swatches">
-            <span class="swatch" style="background:#722f43" title="Burgundy"></span>
-            <span class="swatch" style="background:#176b68" title="Teal"></span>
-            <span class="swatch" style="background:#6b3f35" title="Mahogany"></span>
-            <span class="swatch" style="background:#f7e7d6" title="Beige"></span>
-            <span class="swatch" style="background:#c5a477" title="Gold"></span>
+{%- for c in d.palette.colors %}
+            <span class="swatch" style="background:{{ c.hex | escape }}" title="{{ c.name | escape }}"></span>
+{%- endfor %}
           </div>
         </div>
       </div>
@@ -431,28 +433,27 @@
     <section class="contact reveal" id="contact">
       <div class="wrap contact-grid">
         <div>
-          <div class="eyebrow">Let's begin with care</div>
-          <h2>Your next chapter<br>starts with you.</h2>
-          <p>Ingin berdiskusi tentang beauty, wellness, modest fashion, atau kebutuhan personal care? Hubungi SOIN untuk memulai percakapan.</p>
-          <a class="btn" href="https://wa.me/6281231330302?text=Halo%20Intan%2C%20saya%20ingin%20bertanya%20tentang%20layanan%20SOIN." target="_blank" rel="noopener">Hubungi melalui WhatsApp</a>
+          <div class="eyebrow">{{ d.contact.eyebrow }}</div>
+          <h2>{{ d.contact.title_1 }}<br>{{ d.contact.title_2 }}</h2>
+          <p>{{ d.contact.text }}</p>
+          <a class="btn" href="https://wa.me/{{ d.whatsapp.number }}?text={{ d.whatsapp.message_contact | url_encode | replace: "+", "%20" }}" target="_blank" rel="noopener">{{ d.contact.button }}</a>
           <div class="contact-socials" aria-label="Media sosial SOIN">
-            <a class="social-link" href="https://www.instagram.com/soin.indonesia/" target="_blank" rel="noopener noreferrer" aria-label="Instagram SOIN @soin.indonesia">
+            <a class="social-link" href="https://www.instagram.com/{{ d.social.instagram }}/" target="_blank" rel="noopener noreferrer" aria-label="Instagram SOIN @{{ d.social.instagram | escape }}">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.8 2h8.4A5.8 5.8 0 0 1 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8A5.8 5.8 0 0 1 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2Zm0 2A3.8 3.8 0 0 0 4 7.8v8.4A3.8 3.8 0 0 0 7.8 20h8.4a3.8 3.8 0 0 0 3.8-3.8V7.8A3.8 3.8 0 0 0 16.2 4H7.8Zm4.2 3a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm5.2-3.2a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4Z"/></svg>
-              <span>Instagram <span class="social-handle">@soin.indonesia</span></span>
+              <span>Instagram <span class="social-handle">@{{ d.social.instagram }}</span></span>
             </a>
-            <a class="social-link" href="https://www.tiktok.com/@soin.indoneisa" target="_blank" rel="noopener noreferrer" aria-label="TikTok SOIN @soin.indoneisa">
+            <a class="social-link" href="https://www.tiktok.com/@{{ d.social.tiktok }}" target="_blank" rel="noopener noreferrer" aria-label="TikTok SOIN @{{ d.social.tiktok | escape }}">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.6 7.1a6.7 6.7 0 0 1-4.2-1.5v8.1a6.2 6.2 0 1 1-6.2-6.2c.4 0 .8 0 1.2.1v3.4a2.9 2.9 0 1 0 1.8 2.7V2h3.4c.2 2.2 1.8 3.9 4 4.2v.9Z"/></svg>
-              <span>TikTok <span class="social-handle">@soin.indoneisa</span></span>
+              <span>TikTok <span class="social-handle">@{{ d.social.tiktok }}</span></span>
             </a>
           </div>
         </div>
         <div class="contact-card">
-          <div class="eyebrow">Your personal care consultant</div>
-          <h3 style="font:400 27px var(--serif);color:var(--burgundy);margin:12px 0 18px">Intan Febrina Sofiashri</h3>
-          <div class="contact-row"><span>Position</span><strong>Personal Care Consultant</strong></div>
-          <div class="contact-row"><span>WhatsApp</span><strong>0812 3133 0302</strong></div>
-          <div class="contact-row"><span>Brand</span><strong>SOIN · The Art of Personal Care</strong></div>
-          <div class="contact-row" style="border:0"><span>Focus</span><strong>Beauty · Wellness · Fashion</strong></div>
+          <div class="eyebrow">{{ d.contact.card_eyebrow }}</div>
+          <h3 style="font:400 27px var(--serif);color:var(--burgundy);margin:12px 0 18px">{{ d.contact.consultant_name }}</h3>
+{%- for r in d.contact.rows %}
+          <div class="contact-row"{% if forloop.last %} style="border:0"{% endif %}><span>{{ r.label }}</span><strong>{{ r.value }}</strong></div>
+{%- endfor %}
         </div>
       </div>
     </section>
@@ -460,19 +461,19 @@
 
   <footer>
     <div class="wrap footer-inner">
-      <div><div class="footer-brand">SOIN</div><p>THE ART OF PERSONAL CARE</p></div>
+      <div><div class="footer-brand">{{ d.brand.name }}</div><p>{{ d.brand.tagline }}</p></div>
       <div class="footer-right">
         <div class="footer-social" aria-label="Ikuti media sosial SOIN">
-          <a class="social-link" href="https://www.instagram.com/soin.indonesia/" target="_blank" rel="noopener noreferrer" aria-label="Instagram SOIN">
+          <a class="social-link" href="https://www.instagram.com/{{ d.social.instagram }}/" target="_blank" rel="noopener noreferrer" aria-label="Instagram SOIN">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.8 2h8.4A5.8 5.8 0 0 1 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8A5.8 5.8 0 0 1 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2Zm0 2A3.8 3.8 0 0 0 4 7.8v8.4A3.8 3.8 0 0 0 7.8 20h8.4a3.8 3.8 0 0 0 3.8-3.8V7.8A3.8 3.8 0 0 0 16.2 4H7.8Zm4.2 3a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm5.2-3.2a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4Z"/></svg>
             <span>Instagram</span>
           </a>
-          <a class="social-link" href="https://www.tiktok.com/@soin.indoneisa" target="_blank" rel="noopener noreferrer" aria-label="TikTok SOIN">
+          <a class="social-link" href="https://www.tiktok.com/@{{ d.social.tiktok }}" target="_blank" rel="noopener noreferrer" aria-label="TikTok SOIN">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.6 7.1a6.7 6.7 0 0 1-4.2-1.5v8.1a6.2 6.2 0 1 1-6.2-6.2c.4 0 .8 0 1.2.1v3.4a2.9 2.9 0 1 0 1.8 2.7V2h3.4c.2 2.2 1.8 3.9 4 4.2v.9Z"/></svg>
             <span>TikTok</span>
           </a>
         </div>
-        Care is the new luxury.<br>© <span id="year"></span> SOIN. All rights reserved.
+        {{ d.footer.motto }}<br>© <span id="year"></span> {{ d.brand.name }}. All rights reserved.
       </div>
     </div>
   </footer>
@@ -491,12 +492,12 @@
     <a class="dock-item" href="#contact" data-target="contact" aria-label="Kontak">
       <svg viewBox="0 0 24 24"><path d="M20 11.5a7.5 7.5 0 0 1-11.2 6.5L4 19l1.1-4.2A7.5 7.5 0 1 1 20 11.5Z"/><path d="M9 9.2c.5 2 1.8 3.3 3.8 4"/></svg><span>Kontak</span>
     </a>
-    <a class="dock-item dock-wa" href="https://wa.me/6281231330302?text=Halo%20SOIN%2C%20saya%20ingin%20konsultasi." target="_blank" rel="noopener" aria-label="WhatsApp SOIN">
+    <a class="dock-item dock-wa" href="https://wa.me/{{ d.whatsapp.number }}?text={{ d.whatsapp.message_general | url_encode | replace: "+", "%20" }}" target="_blank" rel="noopener" aria-label="WhatsApp SOIN">
       <svg viewBox="0 0 24 24"><path d="M20 11.5a7.5 7.5 0 0 1-11.2 6.5L4 19l1.1-4.2A7.5 7.5 0 1 1 20 11.5Z"/><path d="M9 9.2c.5 2 1.8 3.3 3.8 4"/></svg><span>WhatsApp</span>
     </a>
   </nav>
 
-  <a class="wa-float" href="https://wa.me/6281231330302?text=Halo%20SOIN%2C%20saya%20ingin%20konsultasi." target="_blank" rel="noopener">WhatsApp SOIN ↗</a>
+  <a class="wa-float" href="https://wa.me/{{ d.whatsapp.number }}?text={{ d.whatsapp.message_general | url_encode | replace: "+", "%20" }}" target="_blank" rel="noopener">WhatsApp SOIN ↗</a>
   <script>
     if ('serviceWorker' in navigator && location.protocol.startsWith('http')) { navigator.serviceWorker.register('./sw.js').catch(()=>{}); }
     const menu=document.getElementById('menu');

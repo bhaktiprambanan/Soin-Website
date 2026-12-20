@@ -1,7 +1,7 @@
-const CACHE = "soin-site-v3";
-const FILES = ["./", "./index.html", "./manifest.webmanifest", "./assets/soin-logo.webp", "./assets/soin-brand-board.webp", "./assets/hero-desktop.webp", "./assets/hero-mobile.webp"];
+// Network-first: pengunjung selalu melihat isi terbaru dari admin.
+// Cache hanya dipakai kalau sedang offline.
+const CACHE = "soin-site-v4";
 self.addEventListener("install", event => {
-  event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(FILES)));
   self.skipWaiting();
 });
 self.addEventListener("activate", event => {
@@ -9,10 +9,12 @@ self.addEventListener("activate", event => {
   self.clients.claim();
 });
 self.addEventListener("fetch", event => {
-  if (event.request.method !== "GET") return;
-  event.respondWith(caches.match(event.request).then(cached => cached || fetch(event.request).then(response => {
-    const copy = response.clone();
-    caches.open(CACHE).then(cache => cache.put(event.request, copy));
+  if (event.request.method !== "GET" || !event.request.url.startsWith(self.location.origin)) return;
+  event.respondWith(fetch(event.request).then(response => {
+    if (response.ok) {
+      const copy = response.clone();
+      caches.open(CACHE).then(cache => cache.put(event.request, copy));
+    }
     return response;
-  }).catch(() => caches.match("./index.html"))));
+  }).catch(() => caches.match(event.request).then(cached => cached || caches.match("./"))));
 });
